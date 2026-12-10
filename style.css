@@ -1,6 +1,4 @@
 /* Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400&family=Roboto:wght@300;400&display=swap');
 
 @font-face {
   font-family: Brightness;
@@ -11,7 +9,8 @@
   font-family: DroidSerif;
   src: url(fonts/Droid.html\ Serif\ W01\ Regular.ttf) format(truetype);
 }
-
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&amp;display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400&amp;family=Roboto:wght@300;400&amp;display=swap');
 * {
   margin: 0;
   padding: 0;
@@ -34,33 +33,14 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Selection + Scrollbar */
-::selection {
-  background: #a29c9c;
-  color: #141414;
-}
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: #141414;
-}
-::-webkit-scrollbar-thumb {
-  background: #3a3a3a;
-  border-radius: 5px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #a29c9c;
-}
-
 /* Header */
+
 .header {
-  background-color: rgba(20, 20, 20, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: #141414;
   height: 142px;
   position: fixed;
   z-index: 1;
+  opacity: 0.7;
   width: 100%;
 }
 .header h1 {
@@ -72,32 +52,21 @@ html {
   padding: 0;
   font-family: DroidSerif;
   font-size: 37px;
+  font-weight: 100;
 }
 
 /* Navigation Bar */
+
 .navbar ul li a {
   text-decoration: none;
   color: #a29c9c;
   font-family: "Roboto Condensed", sans-serif;
   margin-right: 21px;
-  position: relative;
-  transition: color 0.3s ease;
 }
-.navbar ul li a:hover {
+.navbar ul li a:hover{
   color: white;
-}
-.navbar ul li a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -4px;
-  width: 0%;
-  height: 2px;
-  background: white;
-  transition: width 0.3s ease;
-}
-.navbar ul li a:hover::after {
-  width: 100%;
+  animation-name: hover-color-animation;
+  animation-duration: 0.5s;
 }
 .navbar {
   position: fixed;
@@ -130,6 +99,7 @@ html {
 }
 
 /* Social Bar */
+
 .socialbar {
   position: absolute;
   top: 152px;
@@ -146,21 +116,6 @@ html {
 .socialbar3 a {
   margin-right: 32px;
 }
-
-/* Social icon hover effect (all bars) */
-.socialbar a,
-.socialbar2 a,
-.socialbar3 a {
-  display: inline-block;
-  transition: transform 0.25s ease, filter 0.25s ease;
-}
-.socialbar a:hover,
-.socialbar2 a:hover,
-.socialbar3 a:hover {
-  transform: translateY(-5px) scale(1.15);
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
-}
-
 .heading {
   color: white;
   text-align: center;
@@ -169,20 +124,11 @@ html {
   width: 99vw;
   font-size: 90px;
   font-family: Brightness, sans-serif;
-  animation: fadeGlow 2.5s ease-in-out infinite alternate;
-}
-@keyframes fadeGlow {
-  from {
-    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15),
-      7px 9px 5px rgba(0, 0, 0, 0.6);
-  }
-  to {
-    text-shadow: 0 0 45px rgba(255, 255, 255, 0.35),
-      7px 9px 5px rgba(0, 0, 0, 0.6);
-  }
+  text-shadow: 7px 9px 5px rgba(0, 0, 0, 0.6);
 }
 
 /* Description */
+
 .description_container {
   width: 99vw;
   height: 345px;
@@ -197,6 +143,7 @@ html {
 }
 .description p {
   color: white;
+  font-size: 20px;
   text-align: center;
   position: relative;
   top: 126px;
@@ -208,6 +155,7 @@ html {
 }
 
 /* Fps And Delay */
+
 .fpsdelaybg {
   width: 952px;
   height: 515px;
@@ -234,20 +182,8 @@ html {
   width: 49.5vw;
 }
 
-/* Image hover effects */
-.contact_img img,
-.about_img img,
-.fps_delay_container img {
-  transition: transform 0.5s ease, filter 0.5s ease;
-}
-.contact_img img:hover,
-.about_img img:hover,
-.fps_delay_container img:hover {
-  transform: scale(1.03);
-  filter: brightness(1.1);
-}
-
 /* Contact Me */
+
 #contact_me {
   display: flex;
   position: relative;
@@ -284,6 +220,7 @@ html {
 }
 
 /* Contact Social Bar */
+
 .socialbar2 {
   max-width: 218px;
   position: relative;
@@ -295,6 +232,7 @@ html {
 }
 
 /* About */
+
 #about_me {
   position: relative;
   top: 85px;
@@ -328,6 +266,7 @@ html {
 }
 
 /* footer */
+
 footer {
   text-align: center;
   letter-spacing: 0.05em;
@@ -337,16 +276,9 @@ footer {
   position: relative;
   top: 207px;
 }
-footer a {
-  color: inherit;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-footer a:hover {
-  color: white;
-}
 
 /* Animations */
+
 @keyframes Fade-in-and-out-animation {
   from {
     opacity: 0;
@@ -355,23 +287,23 @@ footer a:hover {
     opacity: 1;
   }
 }
-
-/* Accessibility: respect reduced motion preference */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+@keyframes hover-color-animation {
+  from {
+    opacity: 50%;
+  }
+  to {
+    opacity: 100%;
   }
 }
 
 /* responsiveness laptops */
+
 @media screen and (max-width: 1700px) {
   .heading {
     position: absolute;
     top: 290px;
   }
+
   .contact_description_container span {
     color: white;
     font-size: 60px;
@@ -398,6 +330,9 @@ footer a:hover {
     top: 14vh;
     margin: auto;
   }
+
+  /* about me */
+
   .about_description span {
     color: white;
     font-size: 68px;
@@ -421,6 +356,7 @@ footer a:hover {
 }
 
 /* responsiveness small laptops */
+
 @media screen and (max-width: 1536px) {
   .heading {
     position: absolute;
@@ -443,6 +379,7 @@ footer a:hover {
 }
 
 /* responsiveness tablets */
+
 @media screen and (max-width: 1200px) {
   .heading {
     position: absolute;
@@ -451,6 +388,9 @@ footer a:hover {
   .heading span {
     font-size: 65px;
   }
+
+  /* contact me */
+
   .contact_description_container span {
     color: white;
     font-size: 60px;
@@ -477,6 +417,9 @@ footer a:hover {
     top: 5vh;
     margin: auto;
   }
+
+  /* about me */
+
   .about_description span {
     color: white;
     font-size: 64px;
@@ -500,6 +443,7 @@ footer a:hover {
 }
 
 /* responsiveness normal phones */
+
 @media screen and (max-width: 800px) {
   .main_image img {
     margin-top: 123px;
@@ -511,6 +455,9 @@ footer a:hover {
   .socialbar {
     display: none;
   }
+
+  /* Description */
+
   .description_heading {
     color: white;
     font-size: 40px;
@@ -530,6 +477,9 @@ footer a:hover {
     font-weight: 400;
     font-size: 5vw;
   }
+
+  /* Heading */
+
   .heading {
     color: white;
     text-align: center;
@@ -538,10 +488,17 @@ footer a:hover {
     width: 100vw;
     font-size: 39px;
     font-family: Brightness, sans-serif;
+    color: white;
+    text-align: center;
+    font-size: 39px;
+    font-family: Brightness, sans-serif;
   }
   .heading span {
     font-size: 40px;
   }
+
+  /* Fps And Delay */
+
   .fps_delay_container {
     display: flex;
     flex-wrap: wrap;
@@ -552,6 +509,9 @@ footer a:hover {
   .fpsdelay {
     font-size: 17px;
   }
+
+  /* Contact Me */
+
   #contact_me {
     flex-wrap: wrap;
   }
@@ -625,6 +585,7 @@ footer a:hover {
 }
 
 /* responsiveness thin phones */
+
 @media screen and (max-width: 368px) {
   .header h1 {
     color: #a29c9c;
@@ -635,17 +596,24 @@ footer a:hover {
     padding: 0;
     font-family: DroidSerif;
     font-size: 37px;
+    font-weight: 100;
   }
+
+  /* main image */
+
   .main_image img {
     margin-top: 123px;
     width: 100vw;
   }
+
   body {
     overflow-x: hidden;
   }
   .socialbar {
     display: none;
   }
+  /* navbar */
+
   .navbar {
     position: fixed;
     top: 95px;
@@ -653,6 +621,9 @@ footer a:hover {
     font-size: 18px;
     z-index: 1;
   }
+
+  /* Description */
+
   .description_heading {
     color: white;
     font-size: 40px;
@@ -674,6 +645,7 @@ footer a:hover {
   }
   .description p {
     color: white;
+    font-size: 20px;
     text-align: center;
     position: relative;
     top: 126px;
@@ -683,6 +655,9 @@ footer a:hover {
     font-weight: 400;
     font-size: 15px;
   }
+
+  /* Heading */
+
   .heading {
     color: white;
     text-align: center;
@@ -691,7 +666,14 @@ footer a:hover {
     width: 100vw;
     font-size: 39px;
     font-family: Brightness, sans-serif;
+    color: white;
+    text-align: center;
+    font-size: 39px;
+    font-family: Brightness, sans-serif;
   }
+
+  /* Fps And Delay */
+
   .fps_delay_container {
     display: flex;
     flex-wrap: wrap;
@@ -702,6 +684,9 @@ footer a:hover {
   .fpsdelay {
     font-size: 13px;
   }
+
+  /* Contact Me */
+
   #contact_me {
     flex-wrap: wrap;
   }
