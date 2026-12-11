@@ -8,18 +8,12 @@
 
 /* --------------------------------------------------------------------------
    1. FONTS
-   NOTE: in real CSS the URL separator is "&", not the HTML-escaped "&amp;"
-   that HTTrack left behind. Also @import must come *before* every other rule,
-   and "Roboto" alone = weight 400 only (the old file asked Roboto for 300 and
-   gave you a fallback font instead).
-
-   Better still, drop these and add to your <head> (faster, no render-blocking
-   CSS import chain):
-     <link rel="preconnect" href="https://fonts.googleapis.com">
-     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap">
+   Roboto + Droid Serif are loaded from Google Fonts in a single request.
+   (The old @font-face for "Droid Serif" pointed at "fonts/Droid.html Serif
+   W01 Regular.ttf" — an HTTrack artifact that doesn't exist on the server —
+   so the site silently fell back to Georgia. Now it loads the real font.)
    -------------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Droid+Serif&family=Roboto:wght@300;400&display=swap");
 
 @font-face {
   font-family: "Brightness";
@@ -29,17 +23,9 @@
   font-display: swap;           /* show fallback text while the font loads */
 }
 
-@font-face {
-  font-family: "Droid Serif";
-  /* ⚠️ verify this filename on disk — the ".html" in it is an HTTrack artifact */
-  src:
-    url("fonts/Droid.html Serif W01 Regular.ttf") format("truetype"),
-    local("Droid Serif"),
-    local("Noto Serif");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+/* "Droid Serif" no longer needs a local @font-face — the Google Fonts
+   import above provides it, and the --font-serif stack still falls back
+   to Georgia if the font ever fails to load. */
 
 /* --------------------------------------------------------------------------
    2. DESIGN TOKENS  (change your whole palette from one place)
@@ -54,9 +40,9 @@
 
   /* Type scale — clamp(min, fluid, max) replaces the big-screen media queries */
   --fs-h1:   clamp(2.4rem, 1.2rem + 5.5vw, 5.6rem);   /* .heading          */
-  --fs-h2:   clamp(2rem,   1.2rem + 3.6vw, 4.6rem);   /* section titles    */
+  --fs-h2:   clamp(2rem, 1.2rem + 3.6vw, 4.6rem);     /* section titles    */
   --fs-brand: clamp(1.6rem, 1.1rem + 1.4vw, 2.3rem);  /* header <h1>       */
-  --fs-lead: clamp(1rem,   0.9rem + 0.5vw, 1.44rem);  /* big paragraph     */
+  --fs-lead: clamp(1rem, 0.9rem + 0.5vw, 1.44rem);    /* big paragraph     */
   --fs-body: clamp(0.875rem, 0.8rem + 0.35vw, 1.25rem);
 
   --font-display: "Brightness", "Impact", "Haettenschweiler", sans-serif;
@@ -122,7 +108,6 @@ html { scrollbar-color: #3a3a3a var(--bg); scrollbar-width: thin; }
   background: linear-gradient(var(--accent), var(--accent-2));
   border-radius: 10px;
 }
-
 /* --------------------------------------------------------------------------
    4. HEADER + NAVIGATION
    Frosted glass instead of flat 70% opacity.
@@ -320,7 +305,6 @@ html { scrollbar-color: #3a3a3a var(--bg); scrollbar-width: thin; }
 }
 
 .fpsdelay_description p { margin-top: 2rem; }
-
 /* --------------------------------------------------------------------------
    10. ABOUT + CONTACT
    Same two-column look, but now real flex with a proper wrap point instead of
